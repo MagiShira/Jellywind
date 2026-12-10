@@ -11,7 +11,7 @@ public class ReportBuilderTests
     private static readonly TrackInfo Filler = Track("Filler", ["Artist C"], 240, ["Pop"]);
 
     [Fact]
-    public void RanksByListeningTimeAndCreditsEveryArtist()
+    public void BreaksPlayTiesByListeningTimeAndCreditsEveryArtist()
     {
         var report = Build(
             [
@@ -28,6 +28,20 @@ public class ReportBuilderTests
         Assert.Equal(4, report.Totals.Plays);
         Assert.Equal(3, report.Totals.Artists);
         Assert.Equal(14, report.Totals.Minutes);
+    }
+
+    [Fact]
+    public void RanksSongsByPlaysEvenWhenALongerSongHasMoreMinutes()
+    {
+        var report = Build(
+            [
+                At(Duet, "2025-04-01T10:00:00Z", 60),
+                At(Duet, "2025-04-01T11:00:00Z", 60),
+                At(Filler, "2025-04-02T10:00:00Z", 240),
+            ]);
+
+        Assert.Equal(["Duet", "Filler"], report.TopTracks.Select(t => t.Name));
+        Assert.Equal(["Artist C", "Artist A", "Artist B"], report.TopArtists.Select(a => a.Name));
     }
 
     [Fact]
