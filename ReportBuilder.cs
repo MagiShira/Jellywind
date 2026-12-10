@@ -216,7 +216,7 @@ public static class ReportBuilder
         {
             var track = g.First().Track!;
             return new RankedTrack(track.Id, track.Name, ArtistName(track), track.AlbumId, PlayCount(g), Minutes(g.Sum(l => l.Seconds)));
-        }, t => t.Minutes, t => t.Plays, count);
+        }, t => t.Plays, t => t.Minutes, count);
 
     private static List<RankedAlbum> TopAlbums(List<Listen> known) =>
         Rank(known.Where(l => l.Track!.AlbumId is not null).GroupBy(l => l.Track!.AlbumId!.Value), g =>
